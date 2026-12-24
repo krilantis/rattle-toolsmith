@@ -1,0 +1,25 @@
+// blood-project-check_test.rt — native test crate for blood-project-check.rattle (Rattle, Rust dialect, unproved).
+// `rattle_toolsmith tool check` / `tool promote` stage the tool source as module `tool`
+// next to this file, compile this crate with rattle and run the binary.
+// Exit 0 = all checks pass; prints `ok NAME tests`.
+
+#![dialect(Rust)]
+
+use std::io::{self, Write};
+use std::process::ExitCode;
+
+mod tool;
+
+fn check(cond: bool, msg: &str, fails: &mut usize) {
+    if !cond { *fails += 1; let _ = writeln!(io::stdout(), "FAIL {}", msg); }
+}
+
+fn main() -> ExitCode {
+    let mut fails: usize = 0;
+    let h = tool::help_text();
+    check(h.contains("usage: "), "help_text has usage", &mut fails);
+    check(h.contains("args:"), "help_text lists args", &mut fails);
+    let a: Vec<String> = Vec::new();
+    check(tool::run(&a).is_none(), "no args -> usage error", &mut fails);
+    if fails > 0 { let _ = writeln!(io::stdout(), "{} failed", fails); ExitCode::from(1) } else { let _ = writeln!(io::stdout(), "ok blood-project-check tests"); ExitCode::SUCCESS }
+}

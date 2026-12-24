@@ -1,0 +1,3 @@
+#!/bin/sh
+# blood-project-check — launcher for the native Rattle binary blood-project-check.bin next to it (so <cwd>/.tools on PATH finds `blood-project-check`).
+exec "$(dirname "$0")/blood-project-check.bin" "$@"

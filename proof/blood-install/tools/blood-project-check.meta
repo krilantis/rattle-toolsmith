@@ -1,0 +1,5 @@
+name=blood-project-check
+description=checks that a directory is a Blood package (package.blood + main.blood with an entry and a test)
+usage=blood-project-check DIR
+version=0.1.0
+arg=dir path yes Project directory to check

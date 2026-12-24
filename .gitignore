@@ -1,0 +1,30 @@
+# build artifacts / temp (rattle_toolsmith is rebuilt by ./build.sh)
+/build-tmp/
+/rattle_toolsmith
+/rattle_toolsmith.new
+*.rto
+*.o
+*.new
+*.bak-*
+/tmp/
+__pycache__/
+
+# built native tool binaries (rebuilt by `tool new` / `tool promote`)
+*.bin
+
+# secrets and local state
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.log
+providers.json
+
+# internal notes, pre-0.3 Lua-era copies and originals kept on disk only
+/AUDIT.md
+/POLISH.md
+/REPORT*.md
+*.pre-rattle-0.3
+/lib/
+/tests/orig/lua-checks/
